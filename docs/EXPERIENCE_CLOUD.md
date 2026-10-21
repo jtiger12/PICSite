@@ -127,7 +127,10 @@ must be activated by hand.
   the block below. It is the `:root` block from `src/assets/global.css` plus
   the `html` rule that sets the page background and font. If your org's
   builder rejects `<style>` in head markup, paste the same CSS into Theme >
-  Edit CSS instead; the components only ever read the variables.
+  Edit CSS instead; the components only ever read the variables. (A
+  `DigitalExperienceBundle` deploy rejects both the `<style>` block and the
+  Google Fonts `<link>` lines in `headMarkup`; the CSS goes into the theme's
+  `styles.css` there.)
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -205,9 +208,13 @@ html, body {
   prefixes `@salesforce/community/basePath` (for the site above, `/picsite`).
   Builder properties such as *Primary button URL* can be entered either as
   `/request` or `/picsite/request`; both resolve to the same page.
-- **Guest GraphQL**: the public pages read ranges and events through the
-  GraphQL wire adapter as the guest user, which the platform supports from
-  API 61 (Summer '24). The project is on API 64.
+- **Guest GraphQL**: the public pages read ranges, events and range blocks
+  through the GraphQL wire adapter as the guest user, which the platform
+  supports from API 61 (Summer '24); the project is on API 64. The site
+  must allow it: Workspaces > Administration > Preferences > *Allow guest
+  users to access public APIs* (the `enableGuestChatter` field of the
+  `Network` metadata). Until it is on, every guest query answers 401 and
+  the components show their "temporarily unavailable" message.
 
 ## 4. Page compositions
 

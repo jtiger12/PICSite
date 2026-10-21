@@ -208,9 +208,10 @@ The short version (details, head markup and page-by-page compositions in
 3. `sf community create --name PICSite --template-name "Build Your Own (LWR)" --url-path-prefix picsite -o picsite`
 4. `sf data import tree --plan data/plan.json -o picsite`
 5. `sf project deploy start --source-dir site-config -o picsite` (guest sharing rules)
-6. Set the `PIC_Portal_URL` custom label, assign the permission sets, paste
-   the head markup, build the pages, mark `/request` and `/track` as
-   *Requires Login*, and set email deliverability to *All email*.
+6. Set the `PIC_Portal_URL` custom label, assign the permission sets, turn on
+   *Allow guest users to access public APIs* (Workspaces > Administration >
+   Preferences), paste the head markup, build the pages, mark `/request` and
+   `/track` as *Requires Login*, and set email deliverability to *All email*.
 
 ## Content still to confirm
 
