@@ -91,6 +91,10 @@
             {
                 "name": "c/valueProps",
                 "path": "$rootDir/force-app/main/default/lwc/valueProps/valueProps.js"
+            },
+            {
+                "name": "lightning/uiGraphQLApi",
+                "path": "$rootDir/src/mock/lightning/uiGraphQLApi/uiGraphQLApi.js"
             }
         ]
     },

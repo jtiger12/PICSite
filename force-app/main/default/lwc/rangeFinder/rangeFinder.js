@@ -1,5 +1,6 @@
 import { LightningElement, api, wire } from 'lwc';
-import { graphql, href, RANGES_QUERY, toRanges } from 'c/portalApi';
+import { graphql } from 'lightning/uiGraphQLApi';
+import { href, RANGES_QUERY, toRanges } from 'c/portalApi';
 import { buildIndex, rankRanges, suggest, starterTerms } from './rangeSearch';
 
 // Capability-based range search. Visitors type what they need ("counter

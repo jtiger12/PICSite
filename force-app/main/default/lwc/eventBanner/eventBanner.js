@@ -1,5 +1,6 @@
 import { LightningElement, wire } from 'lwc';
-import { graphql, href, EVENTS_QUERY, toEvents } from 'c/portalApi';
+import { graphql } from 'lightning/uiGraphQLApi';
+import { href, EVENTS_QUERY, toEvents } from 'c/portalApi';
 
 export default class EventBanner extends LightningElement {
     event;

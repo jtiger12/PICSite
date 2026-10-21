@@ -108,11 +108,6 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Test_Range__c.Status__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>true</editable>
         <field>Test_Range__c.Sort_Order__c</field>
         <readable>true</readable>
     </fieldPermissions>

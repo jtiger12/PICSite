@@ -7,6 +7,11 @@
 // force-app component of the same name. That is how c/portalApi (which
 // imports lightning/uiGraphQLApi and lightning/uiRecordApi on the platform)
 // and c/fileUploader (lightning-file-upload) run here on mock data.
+//
+// Platform modules: src/mock/lightning/<name>/<name>.js stands in for
+// lightning/<name>, for modules the components import straight from the
+// platform (the LWC compiler only accepts a wire adapter imported from the
+// module that defines it, so `graphql` comes from lightning/uiGraphQLApi).
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -31,12 +36,20 @@ const aliases = readdirSync(lwcDir, { withFileTypes: true })
     .filter(Boolean)
     .sort((a, b) => a.name.localeCompare(b.name));
 
+const lightningDir = join(mockDir, 'lightning');
+const platform = existsSync(lightningDir)
+    ? readdirSync(lightningDir, { withFileTypes: true })
+          .filter((d) => d.isDirectory() && existsSync(join(lightningDir, d.name, `${d.name}.js`)))
+          .map((d) => ({ name: `lightning/${d.name}`, path: `$rootDir/src/mock/lightning/${d.name}/${d.name}.js` }))
+          .sort((a, b) => a.name.localeCompare(b.name))
+    : [];
+
 const config = JSON.parse(readFileSync(configPath, 'utf8'));
-const modules = [{ dir: '$rootDir/src/modules' }, ...aliases];
+const modules = [{ dir: '$rootDir/src/modules' }, ...aliases, ...platform];
 // Only touch the file when the aliases change: scripts/run.mjs uses its mtime
 // to decide whether site/ needs a rebuild.
 if (JSON.stringify(config.lwc.modules) !== JSON.stringify(modules)) {
     config.lwc.modules = modules;
     writeFileSync(configPath, JSON.stringify(config, null, 4) + '\n');
 }
-console.log(`lwr.config.json: ${aliases.length} c/ components aliased${mocked.length ? ` (harness mocks: ${mocked.join(', ')})` : ''}`);
+console.log(`lwr.config.json: ${aliases.length} c/ components aliased${mocked.length ? ` (harness mocks: ${mocked.join(', ')})` : ''}${platform.length ? `, ${platform.length} platform module(s): ${platform.map((m) => m.name).join(', ')}` : ''}`);

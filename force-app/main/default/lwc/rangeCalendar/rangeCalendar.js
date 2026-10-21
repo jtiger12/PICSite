@@ -1,5 +1,6 @@
 import { LightningElement, api, wire } from 'lwc';
-import { graphql, href, RANGES_QUERY, RANGE_BLOCKS_QUERY, toRanges, toBlocks, parseDate, isoDate, formatDate } from 'c/portalApi';
+import { graphql } from 'lightning/uiGraphQLApi';
+import { href, RANGES_QUERY, RANGE_BLOCKS_QUERY, toRanges, toBlocks, parseDate, isoDate, formatDate } from 'c/portalApi';
 
 // Availability calendar: the days each range is blocked (Range_Block__c), as
 // a month grid with bars spanning the blocked days, or as a list of upcoming

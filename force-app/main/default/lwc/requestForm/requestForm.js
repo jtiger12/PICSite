@@ -1,6 +1,6 @@
 import { LightningElement, wire } from 'lwc';
+import { graphql } from 'lightning/uiGraphQLApi';
 import {
-    graphql,
     href,
     RANGES_QUERY,
     EVENTS_QUERY,

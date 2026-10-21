@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Licensed customer in the Test on Army Ranges portal: submits test requests, reads its own requests and activity, reads ranges and events. Assign to Customer Community users of the PICSite site; record visibility comes from the PICSite_Customer sharing set.</description>
+    <description>Licensed customer in the Test on Army Ranges portal: submits test requests, reads its own requests and activity, reads ranges and events. Assign to Customer Community users of the PICSite site; record access comes from the PICSite_Customer sharing set.</description>
     <fieldPermissions>
         <editable>false</editable>
         <field>Account.CAGE_Code__c</field>
@@ -99,11 +99,6 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>Test_Range__c.Longitude__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>false</editable>
-        <field>Test_Range__c.Status__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

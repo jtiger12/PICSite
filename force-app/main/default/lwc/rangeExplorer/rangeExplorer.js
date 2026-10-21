@@ -1,5 +1,6 @@
 import { LightningElement, api, wire } from 'lwc';
-import { graphql, href, RANGES_QUERY, toRanges } from 'c/portalApi';
+import { graphql } from 'lightning/uiGraphQLApi';
+import { href, RANGES_QUERY, toRanges } from 'c/portalApi';
 
 export default class RangeExplorer extends LightningElement {
     // Expanded renders every range stacked (the /ranges page); otherwise tabs.

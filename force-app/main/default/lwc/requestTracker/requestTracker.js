@@ -1,5 +1,6 @@
 import { LightningElement, api, wire } from 'lwc';
-import { graphql, href, refreshGraphQL, MY_REQUESTS_QUERY, toRequests, STATUS_STEPS, SIDE_STATUSES, BRAND } from 'c/portalApi';
+import { graphql } from 'lightning/uiGraphQLApi';
+import { href, refreshGraphQL, MY_REQUESTS_QUERY, toRequests, STATUS_STEPS, SIDE_STATUSES, BRAND } from 'c/portalApi';
 
 const FILTERS = [
     { value: 'all', label: 'All' },
