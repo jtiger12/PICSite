@@ -52,7 +52,9 @@ const events = EVENT_NODES.map((n) => {
 });
 
 // Blocks reference their range by the range file's referenceId, which
-// `sf data import tree` resolves when both files are in one import.
+// `sf data import tree --plan data/plan.json` resolves: the plan imports the
+// files in order and maps the references; `--files` alone does not resolve
+// references across files.
 const blocks = RANGE_BLOCK_NODES.map((n, i) => ({
     attributes: { type: 'Range_Block__c', referenceId: `Block${i + 1}` },
     Range__c: `@Range${refName(value(n.Range__r.Code__c))}`,

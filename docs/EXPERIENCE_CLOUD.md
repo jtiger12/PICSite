@@ -22,9 +22,9 @@ Outside `force-app`:
 
 | Path | Purpose |
 |---|---|
-| `site-config/` | Guest-user sharing rules on `Test_Range__c`, `Test_Event__c` and `Range_Block__c` (public blocks only). They reference the site by name, so deploy them only after the site exists. |
+| `site-config/` | Guest-user sharing rules (`sharingGuestRules`) on `Test_Range__c`, `Test_Event__c` and `Range_Block__c` (public blocks only). They reference the site by name, so deploy them only after the site exists. |
 | `config/project-scratch-def.json` | Scratch org with Digital Experiences enabled and flows deploying active. |
-| `data/` | Sample data for `sf data import tree`: the six ranges with their capability groups (public-source profiles, October 2026; Atterbury-Muscatatuck as *Coming soon*) and the quarterly electromagnetic unreliability (DDIL) event at Camp Grayling, and ten range blocks placed relative to the day the sample was generated. Generated from the harness mock with `npm run sample-data`; edit `src/mock/portalApi/data.js`, not the JSON. |
+| `data/` | Sample data for `sf data import tree`: the six ranges with their capability groups (public-source profiles, October 2026; Atterbury-Muscatatuck as *Coming soon*) and the quarterly electromagnetic unreliability (DDIL) event at Camp Grayling, and ten range blocks placed relative to the day the sample was generated. Generated from the harness mock with `npm run sample-data`; edit `src/mock/portalApi/data.js`, not the JSON. `plan.json` lists the three files in import order. |
 
 ### Sharing model
 
@@ -52,9 +52,11 @@ sf org create scratch -f config/project-scratch-def.json -a picsite -d -y 30
 sf project deploy start --source-dir force-app -o picsite
 ```
 
-If the deploy stops on `SharingSet`, the org has no `Customer Community User`
-profile (no Customer Community licence, or Digital Experiences not enabled).
-Enable Digital Experiences, or edit `profiles` in
+If the deploy stops on `SharingSet` with `SObject Type: bad value for
+restricted picklist field`, Digital Experiences is not enabled (sharing sets
+exist only once it is): enable it in Setup, then redeploy that folder. If it
+stops on the profile instead, the org has no `Customer Community User`
+profile: edit `profiles` in
 `force-app/main/default/sharingSets/PICSite_Customer.sharingSet-meta.xml` to
 the community profile you will use, and redeploy.
 
@@ -66,11 +68,15 @@ sf community create --name PICSite --template-name "Build Your Own (LWR)" --url-
 ```
 
 Seed the reference data (ranges with capability groups, the event with its
-sessions, the sample range blocks; `Code__c` is an external ID so re-running
-updates ranges and events in place, while blocks are inserted again):
+sessions, the sample range blocks). The plan imports the three files in
+order and resolves the blocks' `@Range…` references to the ranges it has
+just created; listing the files with `--files` does not resolve references
+across files (`MALFORMED_ID` on `Range__c`). The import always inserts: to
+reload, delete the range blocks, the event and the ranges first, since
+`Code__c` is unique and a second run stops with `DUPLICATE_VALUE`:
 
 ```bash
-sf data import tree --files data/Test_Range__c.json,data/Test_Event__c.json,data/Range_Block__c.json -o picsite
+sf data import tree --plan data/plan.json -o picsite
 ```
 
 Guest access to the public pages, once the site named `PICSite` exists:

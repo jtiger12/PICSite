@@ -206,7 +206,7 @@ The short version (details, head markup and page-by-page compositions in
    (or use a sandbox with Digital Experiences enabled).
 2. `sf project deploy start --source-dir force-app -o picsite`
 3. `sf community create --name PICSite --template-name "Build Your Own (LWR)" --url-path-prefix picsite -o picsite`
-4. `sf data import tree --files data/Test_Range__c.json,data/Test_Event__c.json,data/Range_Block__c.json -o picsite`
+4. `sf data import tree --plan data/plan.json -o picsite`
 5. `sf project deploy start --source-dir site-config -o picsite` (guest sharing rules)
 6. Set the `PIC_Portal_URL` custom label, assign the permission sets, paste
    the head markup, build the pages, mark `/request` and `/track` as

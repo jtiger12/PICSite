@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
-    <sharingCriteriaRules>
+    <sharingGuestRules>
         <fullName>PICSite_Guest_Reads_Active_Events</fullName>
         <accessLevel>Read</accessLevel>
         <description>The PICSite guest user can read active test events (and their sessions) so the public home page can show the event banner.</description>
@@ -13,6 +13,5 @@
             <operation>equals</operation>
             <value>True</value>
         </criteriaItems>
-        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
-    </sharingCriteriaRules>
+    </sharingGuestRules>
 </SharingRules>

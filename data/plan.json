@@ -1,0 +1,5 @@
+[
+    { "sobject": "Test_Range__c", "saveRefs": true, "resolveRefs": false, "files": ["Test_Range__c.json"] },
+    { "sobject": "Test_Event__c", "saveRefs": true, "resolveRefs": false, "files": ["Test_Event__c.json"] },
+    { "sobject": "Range_Block__c", "saveRefs": false, "resolveRefs": true, "files": ["Range_Block__c.json"] }
+]
